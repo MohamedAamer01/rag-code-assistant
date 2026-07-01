@@ -1,0 +1,98 @@
+# ===========================
+# Python
+# ===========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.pyo
+
+# ===========================
+# Virtual Environments
+# ===========================
+venv/
+.venv/
+env/
+ENV/
+
+# ===========================
+# Environment Variables
+# ===========================
+.env
+
+# ===========================
+# IDEs
+# ===========================
+.vscode/
+.idea/
+*.code-workspace
+
+# ===========================
+# Jupyter
+# ===========================
+.ipynb_checkpoints/
+
+# ===========================
+# Pytest
+# ===========================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===========================
+# Build Files
+# ===========================
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ===========================
+# Logs
+# ===========================
+*.log
+logs/
+
+# ===========================
+# OS Files
+# ===========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===========================
+# Streamlit
+# ===========================
+.streamlit/secrets.toml
+
+# ===========================
+# Cache
+# ===========================
+.cache/
+.pytype/
+.mypy_cache/
+
+# ===========================
+# FAISS Index (Optional)
+# ===========================
+# Uncomment these lines if you don't want to upload the generated index.
+# embeddings/faiss_index/
+# *.faiss
+# *.pkl
+
+# ===========================
+# Temporary Files
+# ===========================
+*.tmp
+*.temp
+
+# ===========================
+# VS Code Testing
+# ===========================
+.history/
+
+# ===========================
+# Local configuration
+# ===========================
+*.local

@@ -1,0 +1,664 @@
+Q: Write a Java class to represent a Student with name, age, and GPA fields
+A:
+public class Student {
+    private String name;
+    private int age;
+    private double gpa;
+
+    public Student(String name, int age, double gpa) {
+        this.name = name;
+        this.age = age;
+        this.gpa = gpa;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public double getGpa() {
+        return gpa;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{name='" + name + "', age=" + age + ", gpa=" + gpa + "}";
+    }
+}
+
+Q: Write a Java method to reverse an array in-place
+A:
+public static void reverseArray(int[] arr) {
+    int left = 0;
+    int right = arr.length - 1;
+    while (left < right) {
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+        left++;
+        right--;
+    }
+}
+
+Q: Write a Java class to read a text file line by line and print each line
+A:
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class FileLineReader {
+    public static void readLines(String filepath) throws IOException {
+        try (BufferedReader reader = new BufferedReader(new FileReader(filepath))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        }
+    }
+}
+
+Q: Write a Java class to manage an ArrayList of integers with add, remove, and get methods
+A:
+import java.util.ArrayList;
+import java.util.List;
+
+public class IntegerListManager {
+    private List<Integer> numbers;
+
+    public IntegerListManager() {
+        this.numbers = new ArrayList<>();
+    }
+
+    public void add(int number) {
+        numbers.add(number);
+    }
+
+    public boolean remove(int number) {
+        return numbers.remove(Integer.valueOf(number));
+    }
+
+    public int get(int index) {
+        return numbers.get(index);
+    }
+
+    public List<Integer> getAll() {
+        return new ArrayList<>(numbers);
+    }
+}
+
+Q: Write a Java method to implement bubble sort on an integer array
+A:
+public static void bubbleSort(int[] arr) {
+    int n = arr.length;
+    boolean swapped;
+    for (int i = 0; i < n - 1; i++) {
+        swapped = false;
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped) break;
+    }
+}
+
+Q: Write a Java class to handle division with custom checked exception
+A:
+class DivisionException extends Exception {
+    public DivisionException(String message) {
+        super(message);
+    }
+}
+
+public class SafeDivider {
+    public static double divide(double a, double b) throws DivisionException {
+        if (b == 0) {
+            throw new DivisionException("Cannot divide by zero");
+        }
+        return a / b;
+    }
+}
+
+Q: Write a Java class representing a Rectangle with area and perimeter methods
+A:
+public class Rectangle {
+    private double width;
+    private double height;
+
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
+    }
+
+    public double getArea() {
+        return width * height;
+    }
+
+    public double getPerimeter() {
+        return 2 * (width + height);
+    }
+}
+
+Q: Write a Java method to count character frequency in a string using HashMap
+A:
+import java.util.HashMap;
+import java.util.Map;
+
+public static Map<Character, Integer> countCharacterFrequency(String s) {
+    Map<Character, Integer> frequency = new HashMap<>();
+    for (char c : s.toCharArray()) {
+        frequency.put(c, frequency.getOrDefault(c, 0) + 1);
+    }
+    return frequency;
+}
+
+Q: Write a Java class to implement a generic Queue using LinkedList
+A:
+import java.util.LinkedList;
+
+public class GenericQueue<T> {
+    private LinkedList<T> list;
+
+    public GenericQueue() {
+        this.list = new LinkedList<>();
+    }
+
+    public void enqueue(T item) {
+        list.addLast(item);
+    }
+
+    public T dequeue() {
+        if (list.isEmpty()) {
+            throw new RuntimeException("Queue is empty");
+        }
+        return list.removeFirst();
+    }
+
+    public boolean isEmpty() {
+        return list.isEmpty();
+    }
+
+    public int size() {
+        return list.size();
+    }
+}
+
+Q: Write a Java interface for a PaymentProcessor with process and refund methods
+A:
+public interface PaymentProcessor {
+    boolean processPayment(double amount, String currency);
+    boolean refundPayment(String transactionId, double amount);
+}
+
+Q: Write a Java class implementing Runnable to print numbers 1 to 10 from a thread
+A:
+public class NumberPrinter implements Runnable {
+    @Override
+    public void run() {
+        for (int i = 1; i <= 10; i++) {
+            System.out.println(i);
+        }
+    }
+}
+
+Q: Write a Java method to find the maximum element in a 2D array
+A:
+public static int findMaxIn2DArray(int[][] matrix) {
+    if (matrix == null || matrix.length == 0) {
+        throw new IllegalArgumentException("Matrix must not be empty");
+    }
+    int max = matrix[0][0];
+    for (int[] row : matrix) {
+        for (int val : row) {
+            if (val > max) {
+                max = val;
+            }
+        }
+    }
+    return max;
+}
+
+Q: Write a Java class to serialize an object to a file using ObjectOutputStream
+A:
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+
+public class ObjectSerializer {
+    public static void serialize(Object obj, String filepath) throws IOException {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filepath))) {
+            oos.writeObject(obj);
+        }
+    }
+}
+
+class Person implements Serializable {
+    private String name;
+    private int age;
+
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+}
+
+Q: Write a Java method to check if two strings are anagrams
+A:
+import java.util.Arrays;
+
+public static boolean areAnagrams(String s1, String s2) {
+    if (s1 == null || s2 == null) return false;
+    char[] arr1 = s1.toLowerCase().toCharArray();
+    char[] arr2 = s2.toLowerCase().toCharArray();
+    Arrays.sort(arr1);
+    Arrays.sort(arr2);
+    return Arrays.equals(arr1, arr2);
+}
+
+Q: Write a Java class to represent a Circle extending an abstract Shape class
+A:
+abstract class Shape {
+    abstract double getArea();
+}
+
+public class Circle extends Shape {
+    private double radius;
+
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+
+    @Override
+    double getArea() {
+        return Math.PI * radius * radius;
+    }
+}
+
+Q: Write a Java method to filter a list of strings by a minimum length
+A:
+import java.util.List;
+import java.util.stream.Collectors;
+
+public static List<String> filterByLength(List<String> strings, int minLength) {
+    return strings.stream()
+                  .filter(s -> s.length() >= minLength)
+                  .collect(Collectors.toList());
+}
+
+Q: Write a Java class to parse a CSV string into a list of String arrays
+A:
+import java.util.ArrayList;
+import java.util.List;
+
+public class CsvParser {
+    public static List<String[]> parseCsv(String csvData) {
+        List<String[]> rows = new ArrayList<>();
+        String[] lines = csvData.split("\n");
+        for (String line : lines) {
+            rows.add(line.split(","));
+        }
+        return rows;
+    }
+}
+
+Q: Write a Java method to implement linear search in an array
+A:
+public static int linearSearch(int[] arr, int target) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+Q: Write a Java class to manage a HashMap of employee IDs to names
+A:
+import java.util.HashMap;
+import java.util.Map;
+
+public class EmployeeRegistry {
+    private Map<Integer, String> employees;
+
+    public EmployeeRegistry() {
+        this.employees = new HashMap<>();
+    }
+
+    public void addEmployee(int id, String name) {
+        employees.put(id, name);
+    }
+
+    public String getEmployeeName(int id) {
+        return employees.get(id);
+    }
+
+    public boolean removeEmployee(int id) {
+        return employees.remove(id) != null;
+    }
+
+    public Map<Integer, String> getAllEmployees() {
+        return new HashMap<>(employees);
+    }
+}
+
+Q: Write a Java method to validate that a string contains only digits
+A:
+public static boolean isNumeric(String s) {
+    if (s == null || s.isEmpty()) return false;
+    for (char c : s.toCharArray()) {
+        if (!Character.isDigit(c)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+Q: Write a Java class to implement a Singleton pattern for a DatabaseConnection
+A:
+public class DatabaseConnection {
+    private static DatabaseConnection instance;
+    private String connectionString;
+
+    private DatabaseConnection(String connectionString) {
+        this.connectionString = connectionString;
+    }
+
+    public static synchronized DatabaseConnection getInstance(String connectionString) {
+        if (instance == null) {
+            instance = new DatabaseConnection(connectionString);
+        }
+        return instance;
+    }
+
+    public String getConnectionString() {
+        return connectionString;
+    }
+}
+
+Q: Write a Java method to merge two sorted arrays into one sorted array
+A:
+public static int[] mergeSortedArrays(int[] arr1, int[] arr2) {
+    int[] result = new int[arr1.length + arr2.length];
+    int i = 0, j = 0, k = 0;
+    while (i < arr1.length && j < arr2.length) {
+        if (arr1[i] <= arr2[j]) {
+            result[k++] = arr1[i++];
+        } else {
+            result[k++] = arr2[j++];
+        }
+    }
+    while (i < arr1.length) {
+        result[k++] = arr1[i++];
+    }
+    while (j < arr2.length) {
+        result[k++] = arr2[j++];
+    }
+    return result;
+}
+
+Q: Write a Java class to represent a BankAccount with withdrawal and overdraft protection
+A:
+public class BankAccount {
+    private double balance;
+    private double overdraftLimit;
+
+    public BankAccount(double initialBalance, double overdraftLimit) {
+        this.balance = initialBalance;
+        this.overdraftLimit = overdraftLimit;
+    }
+
+    public void deposit(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Deposit amount must be positive");
+        }
+        balance += amount;
+    }
+
+    public void withdraw(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Withdrawal amount must be positive");
+        }
+        if (balance - amount < -overdraftLimit) {
+            throw new IllegalStateException("Overdraft limit exceeded");
+        }
+        balance -= amount;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+Q: Write a Java method to calculate the factorial of a number iteratively
+A:
+public static long factorial(int n) {
+    if (n < 0) {
+        throw new IllegalArgumentException("n must be non-negative");
+    }
+    long result = 1;
+    for (int i = 2; i <= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+
+Q: Write a Java class to read a properties file and retrieve values by key
+A:
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Properties;
+
+public class PropertiesReader {
+    private Properties properties;
+
+    public PropertiesReader(String filepath) throws IOException {
+        properties = new Properties();
+        try (FileInputStream fis = new FileInputStream(filepath)) {
+            properties.load(fis);
+        }
+    }
+
+    public String getProperty(String key) {
+        return properties.getProperty(key);
+    }
+}
+
+Q: Write a Java method to find the intersection of two integer arrays
+A:
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+public static int[] findIntersection(int[] arr1, int[] arr2) {
+    Set<Integer> set1 = new HashSet<>();
+    for (int num : arr1) {
+        set1.add(num);
+    }
+    Set<Integer> intersection = new HashSet<>();
+    for (int num : arr2) {
+        if (set1.contains(num)) {
+            intersection.add(num);
+        }
+    }
+    int[] result = new int[intersection.size()];
+    int i = 0;
+    for (int num : intersection) {
+        result[i++] = num;
+    }
+    return result;
+}
+
+Q: Write a Java class to implement a basic calculator with add, subtract, multiply, divide
+A:
+public class Calculator {
+    public double add(double a, double b) {
+        return a + b;
+    }
+
+    public double subtract(double a, double b) {
+        return a - b;
+    }
+
+    public double multiply(double a, double b) {
+        return a * b;
+    }
+
+    public double divide(double a, double b) {
+        if (b == 0) {
+            throw new ArithmeticException("Division by zero");
+        }
+        return a / b;
+    }
+}
+
+Q: Write a Java method to format a date string from yyyy-MM-dd to dd/MM/yyyy
+A:
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+public static String formatDate(String inputDate) {
+    LocalDate date = LocalDate.parse(inputDate, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+    return date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+}
+
+Q: Write a Java class to represent a Car with inheritance from a Vehicle base class
+A:
+class Vehicle {
+    protected String brand;
+    protected int year;
+
+    public Vehicle(String brand, int year) {
+        this.brand = brand;
+        this.year = year;
+    }
+
+    public void start() {
+        System.out.println("Vehicle starting");
+    }
+}
+
+public class Car extends Vehicle {
+    private int numberOfDoors;
+
+    public Car(String brand, int year, int numberOfDoors) {
+        super(brand, year);
+        this.numberOfDoors = numberOfDoors;
+    }
+
+    @Override
+    public void start() {
+        System.out.println("Car engine starting");
+    }
+
+    public int getNumberOfDoors() {
+        return numberOfDoors;
+    }
+}
+
+Q: Write a Java method to remove duplicates from an ArrayList while preserving order
+A:
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+
+public static <T> List<T> removeDuplicates(List<T> list) {
+    return new ArrayList<>(new LinkedHashSet<>(list));
+}
+
+Q: Write a Java class to implement a binary search tree with insert and search methods
+A:
+public class BinarySearchTree {
+    private class Node {
+        int value;
+        Node left, right;
+
+        Node(int value) {
+            this.value = value;
+        }
+    }
+
+    private Node root;
+
+    public void insert(int value) {
+        root = insertRecursive(root, value);
+    }
+
+    private Node insertRecursive(Node current, int value) {
+        if (current == null) {
+            return new Node(value);
+        }
+        if (value < current.value) {
+            current.left = insertRecursive(current.left, value);
+        } else if (value > current.value) {
+            current.right = insertRecursive(current.right, value);
+        }
+        return current;
+    }
+
+    public boolean search(int value) {
+        return searchRecursive(root, value);
+    }
+
+    private boolean searchRecursive(Node current, int value) {
+        if (current == null) {
+            return false;
+        }
+        if (value == current.value) {
+            return true;
+        }
+        return value < current.value
+            ? searchRecursive(current.left, value)
+            : searchRecursive(current.right, value);
+    }
+}
+
+Q: Write a Java method to convert a list of integers to a comma-separated string
+A:
+import java.util.List;
+import java.util.stream.Collectors;
+
+public static String listToCsv(List<Integer> numbers) {
+    return numbers.stream()
+                  .map(String::valueOf)
+                  .collect(Collectors.joining(","));
+}
+
+Q: Write a Java class to handle file copying with buffered streams
+A:
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+public class FileCopier {
+    public static void copyFile(String sourcePath, String destPath) throws IOException {
+        try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream(sourcePath));
+             BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(destPath))) {
+            byte[] buffer = new byte[1024];
+            int bytesRead;
+            while ((bytesRead = bis.read(buffer)) != -1) {
+                bos.write(buffer, 0, bytesRead);
+            }
+        }
+    }
+}
+
+Q: Write a Java method to check if a year is a leap year
+A:
+public static boolean isLeapYear(int year) {
+    if (year % 4 != 0) {
+        return false;
+    } else if (year % 100 != 0) {
+        return true;
+    } else {
+        return year % 400 == 0;
+    }
+}

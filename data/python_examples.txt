@@ -1,0 +1,386 @@
+Q: Write a Python function to check if a string is a palindrome
+A:
+def is_palindrome(s):
+    cleaned = ''.join(c.lower() for c in s if c.isalnum())
+    return cleaned == cleaned[::-1]
+
+Q: Write a Python class to represent a Book with title, author, and ISBN
+A:
+class Book:
+    def __init__(self, title, author, isbn):
+        self.title = title
+        self.author = author
+        self.isbn = isbn
+
+    def __repr__(self):
+        return f"Book('{self.title}', '{self.author}', '{self.isbn}')"
+
+Q: Write a Python function to read a CSV file and return a list of dictionaries
+A:
+import csv
+
+def read_csv_to_dicts(filepath):
+    with open(filepath, 'r', newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        return list(reader)
+
+Q: Write a Python Flask endpoint that returns the current server time in ISO format
+A:
+from flask import Flask, jsonify
+from datetime import datetime
+
+app = Flask(__name__)
+
+@app.route('/time')
+def get_time():
+    return jsonify({'server_time': datetime.now().isoformat()})
+
+Q: Write a Python function to merge two sorted lists into one sorted list
+A:
+def merge_sorted_lists(list1, list2):
+    result = []
+    i = j = 0
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i += 1
+        else:
+            result.append(list2[j])
+            j += 1
+    result.extend(list1[i:])
+    result.extend(list2[j:])
+    return result
+
+Q: Write a Python function to find the first non-repeating character in a string
+A:
+def first_non_repeating_char(s):
+    char_count = {}
+    for char in s:
+        char_count[char] = char_count.get(char, 0) + 1
+    for char in s:
+        if char_count[char] == 1:
+            return char
+    return None
+
+Q: Write a Python function to parse a JSON string and extract all email addresses
+A:
+import json
+import re
+
+def extract_emails_from_json(json_string):
+    data = json.loads(json_string)
+    emails = set()
+    def traverse(obj):
+        if isinstance(obj, dict):
+            for v in obj.values():
+                traverse(v)
+        elif isinstance(obj, list):
+            for item in obj:
+                traverse(item)
+        elif isinstance(obj, str):
+            found = re.findall(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}', obj)
+            emails.update(found)
+    traverse(data)
+    return list(emails)
+
+Q: Write a Python function to safely divide two numbers with custom exception handling
+A:
+class DivisionError(Exception):
+    pass
+
+def safe_divide(a, b):
+    try:
+        if b == 0:
+            raise DivisionError("Cannot divide by zero")
+        return a / b
+    except TypeError:
+        raise DivisionError("Both arguments must be numbers")
+
+Q: Write a Python function using requests to fetch weather data from a public API
+A:
+import requests
+
+def fetch_weather(city, api_key):
+    url = f"https://api.openweathermap.org/data/2.5/weather"
+    params = {'q': city, 'appid': api_key, 'units': 'metric'}
+    response = requests.get(url, params=params, timeout=10)
+    response.raise_for_status()
+    return response.json()
+
+Q: Write a Python function to calculate the factorial of a number using recursion
+A:
+def factorial(n):
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+Q: Write a Python class to implement a thread-safe counter using locks
+A:
+import threading
+
+class ThreadSafeCounter:
+    def __init__(self):
+        self._value = 0
+        self._lock = threading.Lock()
+
+    def increment(self):
+        with self._lock:
+            self._value += 1
+            return self._value
+
+    @property
+    def value(self):
+        with self._lock:
+            return self._value
+
+Q: Write a Python function to flatten a nested list of arbitrary depth
+A:
+def flatten(nested_list):
+    result = []
+    for item in nested_list:
+        if isinstance(item, list):
+            result.extend(flatten(item))
+        else:
+            result.append(item)
+    return result
+
+Q: Write a Python function to validate an IPv4 address
+A:
+import re
+
+def is_valid_ipv4(ip):
+    pattern = r'^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$'
+    return bool(re.match(pattern, ip))
+
+Q: Write a Python FastAPI endpoint to create a user with request validation
+A:
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class UserCreate(BaseModel):
+    username: str
+    email: str
+    age: int
+
+@app.post("/users")
+def create_user(user: UserCreate):
+    return {"id": 1, "username": user.username, "email": user.email, "age": user.age}
+
+Q: Write a Python function to find all anagrams of a word in a list
+A:
+from collections import Counter
+
+def find_anagrams(word, word_list):
+    target = Counter(word)
+    return [w for w in word_list if Counter(w) == target]
+
+Q: Write a Python function to write a dictionary to a JSON file with pretty printing
+A:
+import json
+
+def write_dict_to_json(data, filepath):
+    with open(filepath, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=4, ensure_ascii=False)
+
+Q: Write a Python function to implement binary search on a sorted list
+A:
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+Q: Write a Python function to generate a secure random password
+A:
+import secrets
+import string
+
+def generate_password(length=16):
+    alphabet = string.ascii_letters + string.digits + string.punctuation
+    return ''.join(secrets.choice(alphabet) for _ in range(length))
+
+Q: Write a Python class to implement a LRU cache
+A:
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.cache = OrderedDict()
+
+    def get(self, key):
+        if key not in self.cache:
+            return -1
+        self.cache.move_to_end(key)
+        return self.cache[key]
+
+    def put(self, key, value):
+        if key in self.cache:
+            self.cache.move_to_end(key)
+        self.cache[key] = value
+        if len(self.cache) > self.capacity:
+            self.cache.popitem(last=False)
+
+Q: Write a Python function to parse a log file and count error occurrences by level
+A:
+import re
+from collections import Counter
+
+def count_errors_by_level(log_filepath):
+    pattern = r'\[(ERROR|WARN|INFO|DEBUG)\]'
+    counts = Counter()
+    with open(log_filepath, 'r', encoding='utf-8') as f:
+        for line in f:
+            match = re.search(pattern, line)
+            if match:
+                counts[match.group(1)] += 1
+    return dict(counts)
+
+Q: Write a Python function to compute the nth Fibonacci number using memoization
+A:
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fibonacci(n):
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+Q: Write a Python function to remove duplicates from a list while preserving order
+A:
+def remove_duplicates_preserve_order(seq):
+    seen = set()
+    result = []
+    for item in seq:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
+
+Q: Write a Python class to represent a priority queue using a heap
+A:
+import heapq
+
+class PriorityQueue:
+    def __init__(self):
+        self._queue = []
+        self._index = 0
+
+    def push(self, item, priority):
+        heapq.heappush(self._queue, (-priority, self._index, item))
+        self._index += 1
+
+    def pop(self):
+        if not self._queue:
+            raise IndexError("pop from empty queue")
+        return heapq.heappop(self._queue)[-1]
+
+Q: Write a Python function to send an email using SMTP
+A:
+import smtplib
+from email.mime.text import MIMEText
+
+def send_email(sender, recipient, subject, body, smtp_host, smtp_port, password):
+    msg = MIMEText(body)
+    msg['Subject'] = subject
+    msg['From'] = sender
+    msg['To'] = recipient
+
+    with smtplib.SMTP(smtp_host, smtp_port) as server:
+        server.starttls()
+        server.login(sender, password)
+        server.send_message(msg)
+
+Q: Write a Python function to implement the Sieve of Eratosthenes to find primes up to n
+A:
+def sieve_of_eratosthenes(n):
+    if n < 2:
+        return []
+    is_prime = [True] * (n + 1)
+    is_prime[0] = is_prime[1] = False
+    for i in range(2, int(n**0.5) + 1):
+        if is_prime[i]:
+            for j in range(i*i, n + 1, i):
+                is_prime[j] = False
+    return [i for i, prime in enumerate(is_prime) if prime]
+
+Q: Write a Python function to load environment variables from a .env file
+A:
+import os
+
+def load_env(filepath='.env'):
+    if not os.path.exists(filepath):
+        return
+    with open(filepath, 'r', encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            key, _, value = line.partition('=')
+            os.environ[key.strip()] = value.strip()
+
+Q: Write a Python function to chunk a large list into smaller sublists of a given size
+A:
+def chunk_list(lst, chunk_size):
+    return [lst[i:i + chunk_size] for i in range(0, len(lst), chunk_size)]
+
+Q: Write a Python function to serialize a datetime object to ISO 8601 string
+A:
+from datetime import datetime
+
+def datetime_to_iso(dt):
+    return dt.isoformat()
+
+Q: Write a Python function to deserialize an ISO 8601 string to a datetime object
+A:
+from datetime import datetime
+
+def iso_to_datetime(iso_string):
+    return datetime.fromisoformat(iso_string)
+
+Q: Write a Python function to find the longest common prefix among a list of strings
+A:
+def longest_common_prefix(strs):
+    if not strs:
+        return ""
+    prefix = strs[0]
+    for s in strs[1:]:
+        while not s.startswith(prefix):
+            prefix = prefix[:-1]
+            if not prefix:
+                return ""
+    return prefix
+
+Q: Write a Python class to represent a generic stack with push, pop, and peek methods
+A:
+class Stack:
+    def __init__(self):
+        self._items = []
+
+    def push(self, item):
+        self._items.append(item)
+
+    def pop(self):
+        if not self._items:
+            raise IndexError("pop from empty stack")
+        return self._items.pop()
+
+    def peek(self):
+        if not self._items:
+            raise IndexError("peek from empty stack")
+        return self._items[-1]
+
+    def is_empty(self):
+        return len(self._items) == 0
